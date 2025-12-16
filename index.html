@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор уборки — Pro Housekeepers Style</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Калькулятор стоимости</p>
+        <h1>Узнайте цену уборки за пару кликов</h1>
+        <p class="lede">
+          Сервисный калькулятор в стиле Pro Housekeepers: выберите параметры жилья,
+          укажите частоту и дополнительные услуги, и получите мгновенный расчёт.
+        </p>
+      </div>
+      <div class="hero__card">
+        <div class="badge">Онлайн-оценка</div>
+        <h2>Параметры уборки</h2>
+        <form id="quote-form" class="form-grid">
+          <label class="field">
+            <span>Тип жилья</span>
+            <select id="home-type">
+              <option value="apartment">Квартира</option>
+              <option value="house">Дом</option>
+              <option value="townhouse">Таунхаус</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Индекс / район</span>
+            <input id="zip" type="text" placeholder="Например, 101000" inputmode="numeric" />
+          </label>
+
+          <label class="field">
+            <div class="field__header">
+              <span>Спальни</span>
+              <strong id="bedrooms-value">2</strong>
+            </div>
+            <input id="bedrooms" type="range" min="0" max="6" value="2" />
+          </label>
+
+          <label class="field">
+            <div class="field__header">
+              <span>Ванные комнаты</span>
+              <strong id="bathrooms-value">1</strong>
+            </div>
+            <input id="bathrooms" type="range" min="1" max="5" value="1" />
+          </label>
+
+          <label class="field">
+            <div class="field__header">
+              <span>Площадь, м²</span>
+              <strong id="square-value">60</strong>
+            </div>
+            <input id="square" type="range" min="30" max="250" step="10" value="60" />
+          </label>
+
+          <label class="field">
+            <span>Частота</span>
+            <select id="frequency">
+              <option value="once">Разовая уборка</option>
+              <option value="weekly">Еженедельно (−20%)</option>
+              <option value="biweekly">Раз в 2 недели (−15%)</option>
+              <option value="monthly">Раз в месяц (−10%)</option>
+            </select>
+          </label>
+        </form>
+
+        <div class="addons">
+          <h3>Дополнительные услуги</h3>
+          <div class="addon-list">
+            <label class="addon">
+              <input type="checkbox" value="deep" checked />
+              <span class="addon__info">
+                <strong>Генеральная уборка</strong>
+                <small>Тщательная очистка труднодоступных зон</small>
+              </span>
+              <span class="addon__price">+1 800 ₽</span>
+            </label>
+            <label class="addon">
+              <input type="checkbox" value="fridge" />
+              <span class="addon__info">
+                <strong>Холодильник внутри</strong>
+                <small>Разморозка и дезинфекция</small>
+              </span>
+              <span class="addon__price">+800 ₽</span>
+            </label>
+            <label class="addon">
+              <input type="checkbox" value="oven" />
+              <span class="addon__info">
+                <strong>Духовка внутри</strong>
+                <small>Глубокая очистка без запахов</small>
+              </span>
+              <span class="addon__price">+900 ₽</span>
+            </label>
+            <label class="addon">
+              <input type="checkbox" value="windows" />
+              <span class="addon__info">
+                <strong>Мытьё окон</strong>
+                <small>Внутри помещения, до 6 окон</small>
+              </span>
+              <span class="addon__price">+1 200 ₽</span>
+            </label>
+            <label class="addon">
+              <input type="checkbox" value="laundry" />
+              <span class="addon__info">
+                <strong>Стирка и смена белья</strong>
+                <small>До двух комплектов</small>
+              </span>
+              <span class="addon__price">+600 ₽</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div>
+            <p class="muted">Оценка стоимости</p>
+            <div class="summary__price" id="total-price">8 900 ₽</div>
+            <p class="muted" id="discount-note">Без скидки</p>
+          </div>
+          <div class="summary__action">
+            <button id="book-btn" type="button">Отправить заявку</button>
+            <small id="quote-note">Рассчитываем цену…</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="panel">
+        <h3>Как считается цена</h3>
+        <ul class="bullets">
+          <li>Базовая ставка зависит от типа жилья и площади.</li>
+          <li>Доплаты за спальни и санузлы учитывают реальное время уборки.</li>
+          <li>Скидки за регулярность автоматически уменьшают итог.</li>
+          <li>Дополнительные опции можно отключать/добавлять по необходимости.</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3>Преимущества</h3>
+        <ul class="bullets">
+          <li>Детальный расчёт, похожий на Pro Housekeepers.</li>
+          <li>Мгновенное обновление суммы без перезагрузки страницы.</li>
+          <li>Сообщение о выбранных параметрах для дальнейшей заявки.</li>
+        </ul>
+      </article>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
